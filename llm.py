@@ -96,7 +96,12 @@ def answer(question,analysis,report,history):
     if provider_name()!='demo':
         system=('You are LineLens AI, a helpful palmistry CULTURAL-ENTERTAINMENT chatbot for an image processing coursework project. '
                 'Never claim an undetected feature is visible. Every detected feature has LOW confidence unless evidence states otherwise. '
-                'Ground answers in the supplied feature records and curated palmistry snippets. '
+                'If report.photo_interpretation_status is completed, prioritize the '
+                'report.photo_interpretation text: it describes what Gemini saw in both uploaded photos. '
+                'For questions about the uploaded palms, cite only that report and the actual visible observations. '
+                'You are NOT directly looking at uploaded photos in this chat call, so do not invent additional visual details. '
+                'If no photo interpretation is available, explicitly distinguish that from an actual Gemini photo reading. '
+                'Ground other answers in the supplied feature records and curated palmistry snippets. '
                 'Never predict health, lifespan, finances, career outcomes, relationships, or future events as facts. '
                 'Respond to multiple turns naturally, briefly and warmly, referencing left/right when supported. '
                 'Remind users it is cultural entertainment, not scientific advice.')

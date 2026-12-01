@@ -45,14 +45,18 @@ def analyze_palm_photos(left_bytes, right_bytes, consent=False):
     model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     instructions = (
-        "You are an educational cultural palmistry guide. "
-        "Describe only visible palm crease patterns and uncertainty. "
-        "Explain traditional heart, head, life and fate line symbolism "
-        "only when relevant. Do not claim that named palmistry lines, including simian lines, have been reliably identified. Describe visible crease shapes and positions with uncertainty. Explain traditional symbolism as hypothetical cultural stories, not factual conclusions. Do not infer personality, thoughts or emotions from images. "
-        "Do not infer identity, health, lifespan, personality traits, "
-        "wealth, relationships or future events as facts. "
-        "This is entertainment, not scientific prediction. "
-        "Keep the response under 200 words."
+        "You are reviewing TWO different uploaded palm photographs directly, not a text-only summary. "
+        "This is a demonstration of traditional palmistry as cultural storytelling, not a scientific reading. "
+        "Write a clear, specific interpretation grounded ONLY in image features you can actually SEE. "
+        "Use separate headings: LEFT PALM, RIGHT PALM, COMPARISON, TRADITIONAL SYMBOLISM, LIMITATIONS. "
+        "For each hand, describe visible crease directions, curve shapes, depth or branching only if clear. "
+        "Compare visible differences between the left and right images, but explain that lighting, pose and camera angle can affect them. "
+        "Discuss traditional heart, head, life and fate line symbolism conditionally only where a visible crease is plausibly located; "
+        "do not claim that named lines were reliably identified by the application. "
+        "If any detail is unclear, state 'not clearly visible' instead of guessing or inventing features. "
+        "Do not infer actual identity, age, sex, emotions, health, lifespan, personality, wealth, marriage or future events. "
+        "Do not turn cultural symbolism into personal predictions or factual conclusions. "
+        "Write about 250 to 400 words in straightforward English. End with one sentence explaining uncertainty."
     )
 
     payload = {

@@ -1,3 +1,4 @@
+
 """Small traceable, curated local palmistry knowledge base (not scientific evidence)."""
 import json
 import re

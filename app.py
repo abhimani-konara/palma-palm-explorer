@@ -1,3 +1,4 @@
+
 """LineLens — NIBM ICA01 two-palm imaging, traditional narrative and chatbot demonstration."""
 import os
 import re
@@ -13,6 +14,9 @@ from fun_reading import build_fun_reading
 
 load_dotenv()
 app=Flask(__name__, static_folder='dist', static_url_path='')
+# PALMA_ORACLE_DIRECT_ATTACH_V1
+from oracle_photo_chat import oracle_photo_bp
+app.register_blueprint(oracle_photo_bp)
 from biometric_api import biometric_bp
 app.register_blueprint(biometric_bp)
 from admin_auth import admin_bp
@@ -74,11 +78,17 @@ def analyze_route():
                 )
                 report['photo_interpretation'] = photo_reading
                 report['photo_interpretation_status'] = 'completed'
-            except Exception:
+            except Exception as error:
                 app.logger.warning(
-                    'Optional Gemini photo analysis unavailable'
+                    'Gemini photo reading unavailable (%s)',
+                    type(error).__name__
                 )
                 report['photo_interpretation_status'] = 'unavailable'
+                report['photo_interpretation_error'] = (
+                    'Gemini could not read these photos. Check Gemini provider, API key, '
+                    'selected model, quota and internet connection. '
+                    'No AI photo reading was generated.'
+                )
             finally:
                 photo_bytes.clear()
         else:
