@@ -4,6 +4,30 @@ PALMA is an academic group project for the Digital Image Processing module at NI
 
 A complete academic palm-image exploration application, built from the supplied group-project Python modules and the PALMA interface. The look combines a user-controlled fresco-to-cyber transition, jewel colors, a photographic palm, line hotspots, layered depth, a rotating/zoomable artwork, a heritage room, and decorative flying doves.
 
+## Project at a glance
+
+**PALMA (Palm Explorer)** is a university group project developed for the Digital Image Processing module at **NIBM Kandy Innovation Centre, Sri Lanka**. It brings together image processing, interactive web design, an optional AI-assisted conversation experience, and a separate educational palm-biometric verification prototype.
+
+| Area | Implementation |
+| --- | --- |
+| Backend | Python, Flask |
+| Image processing | OpenCV, NumPy; optional MediaPipe |
+| Frontend | HTML, CSS, JavaScript, cinematic transitions |
+| AI-assisted features | Configurable Gemini/OpenAI integration and local fallback |
+| Authentication | Main site sign-in and separate local biometric-admin access |
+| Biometric prototype | Palm enrollment, experimental feature matching, encrypted template storage and audit metadata |
+
+### Highlights
+
+- **Explore palms visually:** Upload left and right palm photographs, review quality indicators, and inspect genuine processing stages such as grayscale conversion, contrast enhancement, edge detection and segmentation.
+- **Ask questions:** Interact with the contextual palm-exploration guide, with explicitly labeled provider and fallback modes.
+- **Experience the interface:** Navigate cinematic rooms, animations, heritage-inspired artwork, and the interactive palm atlas.
+- **Explore biometrics responsibly:** Use the separate local academic prototype for consent-based enrollment and one-to-one verification, with admin access and audit history.
+
+**Scope and limitations:** This is an academic demonstration, not a medical, predictive, or production-grade biometric system. Palmistry narratives are cultural/entertainment content, not scientific predictions. Biometric matching is experimental and intended only for controlled, consent-based evaluation.
+
+**Portfolio note:** The repository contains source code and local-run instructions; it is not itself a publicly hosted live demo. Individual contribution is acknowledged in the credits at the bottom of this README.
+
 ## Open the website
 
 - **Local PALMA on your laptop:** [http://127.0.0.1:5001](http://127.0.0.1:5001), after starting the server with the Windows instructions below. Keep the server terminal open.
