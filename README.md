@@ -284,3 +284,17 @@ No database is required. Without an AI key, an explicitly labeled local authored
 The new endpoint is `POST /api/fun-reading` with `scan_id`, `theme`, and optional `choices`. A current analyzed session is required. Replacing images or clearing the session invalidates its story. This feature is included in the source for local deployment.
 
 Feature checks: eight Flask/local-story tests cover session expiry and clearing, bad inputs, actual candidate counts, provider response validation/fallback, and exclusion of raw photos from the AI prompt. Run `python -m unittest discover -s tests -v`. The vision module is stubbed in these story tests, so they do not test recognition accuracy. JavaScript syntax and the browser-local builder for all five topic choices were checked in Node. Full browser flow and live AI-provider testing remain to be done.
+
+---
+
+<div align="center">
+
+**PALMA — Palm Explorer**
+
+Developed as an academic group project at NIBM.
+
+**Project Contributor: Dewmi Kavya Abhimani Konara**
+
+© 2026 PALMA Project Contributors. All rights reserved.
+
+</div>
