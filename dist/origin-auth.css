@@ -1,0 +1,529 @@
+
+#palma-glass-auth {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
+    color: #f3e3c7;
+    overflow: hidden;
+    z-index: 2147483647;
+}
+
+#palma-glass-auth:not([open]) {
+    display: none;
+}
+
+#palma-glass-auth[open] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    animation: pga-enter .8s ease both;
+}
+
+#palma-glass-auth::backdrop {
+    background: rgba(5,14,23,.16);
+}
+
+#palma-glass-auth .pga-card {
+    position: relative;
+    z-index: 2;
+    width: 360px;
+    max-width: 100%;
+    max-height: 90dvh;
+    overflow: auto;
+    margin-right: 6vw;
+    padding: 30px;
+    box-sizing: border-box;
+    border: 1px solid rgba(224,200,148,.55);
+    border-radius: 28px;
+    background: linear-gradient(
+        145deg,
+        rgba(180,210,220,.15),
+        rgba(8,22,32,.75)
+    );
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 80px #0005,
+        inset 0 1px 3px #ffffff45;
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+#palma-glass-auth h2 {
+    font-size: 26px;
+    margin: 18px 0;
+    color: #efdfbf;
+}
+
+#palma-glass-auth .pga-brand {
+    font-size: 30px;
+    letter-spacing: 9px;
+    color: #e8cc91;
+}
+
+#palma-glass-auth input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 6px 0;
+    padding: 13px;
+    border: 1px solid #ddc89755;
+    border-radius: 10px;
+    background: #08192370;
+    color: white;
+    outline: none;
+}
+
+#palma-glass-auth input:focus {
+    border-color: #e8cc91;
+}
+
+#palma-glass-auth button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#palma-glass-auth .pga-tab {
+    border: 0;
+    padding: 14px;
+    background: transparent;
+    color: #dcc18d;
+    letter-spacing: 2px;
+}
+
+#palma-glass-auth .pga-active {
+    border-bottom: 1px solid #e7cc95;
+}
+
+#palma-glass-auth .pga-submit {
+    width: 100%;
+    border: 0;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 10px;
+    color: #13232b;
+    background: linear-gradient(
+        110deg,#b59a64,#f0dcb0,#b59a64
+    );
+}
+
+#palma-glass-auth .pga-ripple {
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid #e9eddb90;
+    border-radius: 50%;
+    box-shadow: 0 0 18px #c7eee866;
+    animation: pga-wave 2s ease-out forwards;
+}
+
+#palma-glass-auth [hidden] {
+    display: none !important;
+}
+
+#palma-glass-auth .pga-close {
+    background: transparent;
+    border: 0;
+    color: #e8cc91;
+    float: right;
+}
+
+#palma-auth-signout {
+    position: fixed;
+    top: 12px;
+    right: 15px;
+    z-index: 9999;
+    padding: 9px 18px;
+    border: 1px solid #d7bb84;
+    border-radius: 24px;
+    color: #ead6ac;
+    background: #14252e;
+    cursor: pointer;
+}
+
+@keyframes pga-wave {
+    from {
+        width: 0;
+        height: 0;
+        opacity: .8;
+        transform: translate(-50%,-50%);
+    }
+    to {
+        width: 400px;
+        height: 400px;
+        opacity: 0;
+        transform: translate(-50%,-50%);
+    }
+}
+
+@keyframes pga-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media(max-width: 700px) {
+    #palma-glass-auth[open] {
+        justify-content: center;
+    }
+    #palma-glass-auth .pga-card {
+        margin: 0;
+        padding: 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #palma-glass-auth,
+    #palma-glass-auth .pga-ripple {
+        animation: none !important;
+    }
+}
+
+
+/* Centered transparent authentication */
+
+#palma-glass-auth[open] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    backdrop-filter: none !important;
+    background: transparent !important;
+}
+
+#palma-glass-auth::backdrop {
+    backdrop-filter: none !important;
+    background: rgba(5, 14, 23, 0.12) !important;
+}
+
+#palma-glass-auth .pga-card {
+    margin: 0 !important;
+    width: 390px;
+    max-width: 100%;
+    padding: 32px;
+    backdrop-filter: blur(5px);
+    background: linear-gradient(
+        145deg,
+        rgba(170, 200, 210, 0.10),
+        rgba(8, 22, 32, 0.52)
+    );
+    border: 1px solid rgba(224, 200, 148, 0.65);
+    box-shadow:
+        0 20px 70px rgba(0,0,0,0.22),
+        inset 0 1px 3px rgba(255,255,255,0.25);
+}
+
+#palma-glass-auth .pga-brand {
+    font-size: 32px;
+    letter-spacing: 10px;
+    font-weight: 600;
+    color: #e8cc91;
+}
+
+#palma-glass-auth input {
+    color: #ffffff !important;
+    font-size: 14px;
+}
+
+#palma-glass-auth input::placeholder {
+    color: rgba(235, 228, 211, 0.78);
+}
+
+#palma-glass-auth .pga-submit {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+
+/* Refined liquid glass readability */
+
+#palma-glass-auth::backdrop {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    background: rgba(5, 12, 20, 0.30) !important;
+}
+
+#palma-glass-auth .pga-card {
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    background: linear-gradient(
+        145deg,
+        rgba(45, 65, 78, 0.42),
+        rgba(8, 20, 30, 0.68)
+    ) !important;
+    border: 1px solid rgba(224, 200, 148, 0.70);
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.45),
+        inset 0 1px 3px rgba(255,255,255,0.18);
+}
+
+#palma-glass-auth input {
+    background: rgba(5, 15, 25, 0.72) !important;
+    border: 1px solid rgba(218, 195, 143, 0.40);
+    color: #ffffff !important;
+}
+
+#palma-glass-auth input::placeholder {
+    color: rgba(245, 238, 220, 0.85);
+}
+
+#palma-glass-auth input:focus {
+    border-color: #e8cc91;
+    box-shadow: 0 0 18px rgba(232,204,145,0.15);
+}
+
+#palma-glass-auth h2 {
+    color: #f5e7ca;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+
+
+/* Refined sign out placement */
+
+#palma-auth-signout {
+    position: fixed !important;
+    top: 120px !important;
+    right: 24px !important;
+    padding: 9px 20px !important;
+    border: 1px solid rgba(215,187,132,.55);
+    border-radius: 8px;
+    background: rgba(15,27,36,.80);
+    backdrop-filter: blur(10px);
+    color: #e7cea0;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: background .3s, box-shadow .3s;
+}
+
+#palma-auth-signout:hover {
+    background: rgba(215,187,132,.15);
+    box-shadow: 0 0 18px rgba(215,187,132,.15);
+}
+
+@media(max-width:700px) {
+    #palma-auth-signout {
+        top: 95px !important;
+        right: 12px !important;
+    }
+}
+
+
+
+/* PALMA_ACCESS_CONTROL_V1 */
+
+body.palma-account-locked main > :not(#genesis) {
+    display: none !important;
+}
+
+body.palma-account-locked footer {
+    display: none !important;
+}
+
+body.palma-account-locked .journey-dock {
+    display: none !important;
+}
+
+body.palma-account-locked {
+    overflow: hidden !important;
+}
+
+
+/* PALMA_SCROLL_LOCK_V2 */
+
+html:has(body.palma-account-locked),
+body.palma-account-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    height: 100% !important;
+    max-height: 100% !important;
+}
+
+body.palma-account-locked main {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+}
+
+body.palma-account-locked main > :not(#genesis) {
+    display: none !important;
+}
+
+body.palma-account-locked #genesis {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+}
+
+body.palma-account-locked footer,
+body.palma-account-locked .journey-dock {
+    display: none !important;
+}
+
+#palma-glass-auth .pga-card {
+    overflow-y: auto !important;
+}
+
+
+
+/* PALMA_FINAL_LOCK_V3 */
+
+html.palma-hard-lock,
+html:has(body.palma-account-locked),
+body.palma-account-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+}
+
+body.palma-account-locked main > :not(#genesis) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.palma-account-locked main {
+    height: 100dvh !important;
+    overflow: hidden !important;
+}
+
+body.palma-account-locked .journey-dock,
+body.palma-account-locked footer {
+    display: none !important;
+}
+
+
+
+/* PALMA_PREMIUM_ACCOUNT_MENU */
+
+body:has(#palma-account-menu) #palma-auth-signout {
+    display: none !important;
+}
+
+#palma-account-menu {
+    position: fixed;
+    top: 120px;
+    right: 24px;
+    z-index: 9999;
+    color: #e8d1a2;
+    font-family: Georgia, serif;
+}
+
+#palma-account-menu .pa-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid rgba(215,187,132,.45);
+    border-radius: 30px;
+    color: #e8d1a2;
+    background: rgba(15,27,36,.85);
+    backdrop-filter: blur(16px);
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: background .3s, box-shadow .3s;
+}
+
+#palma-account-menu .pa-trigger:hover {
+    background: rgba(45,52,55,.95);
+    box-shadow: 0 0 20px #d8bb821a;
+}
+
+#palma-account-menu .pa-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: 245px;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid rgba(215,187,132,.4);
+    border-radius: 18px;
+    background: rgba(17,30,39,.96);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    animation: pa-reveal .25s ease;
+}
+
+#palma-account-menu [hidden] {
+    display: none !important;
+}
+
+#palma-account-menu small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #baa680;
+}
+
+#palma-account-menu h3 {
+    margin: 12px 0;
+    color: #f0dfbe;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+#palma-account-menu .pa-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #91c7a6;
+    font: 12px Arial, sans-serif;
+}
+
+#palma-account-menu .pa-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #79c69b;
+    box-shadow: 0 0 10px #79c69555;
+}
+
+#palma-account-menu .pa-divider {
+    height: 1px;
+    background: #d7bb8433;
+    margin: 17px 0 8px;
+}
+
+#palma-account-menu .pa-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: #e8d1a2;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+}
+
+#palma-account-menu .pa-logout:hover {
+    background: rgba(215,187,132,.10);
+}
+
+body.palma-account-locked #palma-account-menu {
+    display: none !important;
+}
+
+@keyframes pa-reveal {
+    from {opacity: 0; transform: translateY(-7px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@media(max-width: 700px) {
+    #palma-account-menu {
+        top: 95px;
+        right: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #palma-account-menu * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

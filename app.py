@@ -21,10 +21,13 @@ from biometric_api import biometric_bp
 app.register_blueprint(biometric_bp)
 from admin_auth import admin_bp
 app.register_blueprint(admin_bp)
+from origin_auth import origin_auth
+app.register_blueprint(origin_auth)
 from biometric_enrollment_api import enrollment_bp
 app.register_blueprint(enrollment_bp)
 app.config['MAX_CONTENT_LENGTH']=int(os.getenv('MAX_UPLOAD_MB','8'))*1024*1024*2
 app.config['SECRET_KEY']=os.getenv('SECRET_KEY') or secrets.token_hex(24)
+app.config["SESSION_COOKIE_NAME"] = "palma_explorer_session"
 app.json.ensure_ascii=False
 CACHE=OrderedDict()
 SESSION_TTL=3600

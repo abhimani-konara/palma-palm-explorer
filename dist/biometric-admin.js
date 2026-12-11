@@ -293,7 +293,11 @@
         );
 
         if (!response.ok) {
-            throw new Error("Session check failed");
+            const data = await response.json().catch(() => ({}));
+            const message = response.status === 401
+                ? "Please sign in to your PALMA account first."
+                : (data.error || "Admin session unavailable. Check the Flask server.");
+            throw new Error(message);
         }
 
         const data = await response.json();
@@ -348,7 +352,9 @@
         }
     });
 
-    logoutButton.addEventListener("click", async function () {
+    logoutButton.addEventListener("click", async function (event) {
+        event.preventDefault();
+        event.stopPropagation();
         logoutButton.disabled = true;
 
         try {
@@ -367,8 +373,15 @@
                 throw new Error("Logout failed");
             }
 
+            // Immediately restore the admin login panel after successful logout.
+            // The PALMA main account remains signed in on the server.
             csrfToken = "";
-            await loadSession();
+            showAuthenticated(false);
+            try {
+                await loadSession();
+            } catch (sessionError) {
+                status.textContent = sessionError.message;
+            }
 
         } catch (error) {
             status.textContent = "Could not sign out. Try again.";
@@ -707,9 +720,9 @@
         if (adminAuthenticated) {
             refreshHistory();
         }
-    }).catch(function () {
-        status.textContent =
-            "Admin service unavailable. Restart the Flask server.";
-        form.hidden = true;
+    }).catch(function (error) {
+        // Never leave the login panel invisible after a recoverable 401.
+        showAuthenticated(false);
+        status.textContent = error.message || "Admin session unavailable.";
     });
 })();

@@ -93,7 +93,8 @@ def admin_login():
     with attempt_lock:
         attempts[client].clear()
 
-    session.clear()
+    session.pop("biometric_admin", None)
+    session.pop("admin_csrf_token", None)
     session.permanent = True
     session["biometric_admin"] = True
     session["admin_csrf_token"] = secrets.token_urlsafe(32)
@@ -106,5 +107,6 @@ def admin_login():
 
 @admin_bp.post("/logout")
 def admin_logout():
-    session.clear()
+    session.pop("biometric_admin", None)
+    session.pop("admin_csrf_token", None)
     return jsonify(authenticated=False)
